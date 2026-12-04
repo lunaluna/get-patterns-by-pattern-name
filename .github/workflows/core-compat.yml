@@ -5,7 +5,9 @@ name: Core compat
 #   integration  : 指定版のコアで既存の PHPUnit(tests/test-*.php)を実行する.
 #   smoke        : 管理者でログインして .core-compat.json の smoke_urls を巡回し、
 #                  HTTP エラー・本文の致命的エラー・debug.log の PHP エラーを検知する.
-#   plugin-check : Plugin Check を指定版で実行する.
+#
+# Plugin Check は含まない(lib 1.4.1 で外した). 指摘がコアの版では変わらない
+# wordpress.org の配布ルールだったため. 必要なら ci.yml で実行する.
 #
 # 起動は手動だけ(新しい版が出たら Actions の画面か gh workflow run で起動する).
 #   gh workflow run core-compat.yml -f wp_version=7.2-RC2
@@ -28,6 +30,6 @@ permissions:
 
 jobs:
   core-compat:
-    uses: lunaluna/l2d-wp-github-update-lib/.github/workflows/plugin-core-compat.yml@1.4.0
+    uses: lunaluna/l2d-wp-github-update-lib/.github/workflows/plugin-core-compat.yml@1.4.1
     with:
       wp_version: ${{ inputs.wp_version }}
