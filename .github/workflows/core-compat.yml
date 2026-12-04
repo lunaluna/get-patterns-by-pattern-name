@@ -10,11 +10,15 @@ name: Core compat
 # wordpress.org の配布ルールだったため. 必要なら ci.yml で実行する.
 #
 # 起動は手動だけ(新しい版が出たら Actions の画面か gh workflow run で起動する).
-#   gh workflow run core-compat.yml -f wp_version=7.2-RC2
+#   gh workflow run core-compat.yml -f wp_version=7.2-RC4
+#
+# 手元では npm run core-compat -- all 7.2-RC4 で同じ検証ができる(docker が必要).
+# package.json の core-compat スクリプトは、下の uses: の @X.Y.Z を読んで、同じ版の
+# lib を npx で取得する. そのため、版を上げるときに書き換えるのはこのファイルの 1 行だけでよい.
 #
 # 設定は .core-compat.json(スキーマは lib の docs/core-compat.md).
 # 参照タグ(@X.Y.Z)は release.yml の plugin-release.yml と同じく v 接頭辞なし.
-# ライブラリを上げるときは、release.yml の参照とあわせて更新する.
+# 上げるのは、互換テストの新しい機能・修正が要るときだけでよい(lib の版と毎回そろえる必要は無い).
 
 on:
   workflow_dispatch:
@@ -30,6 +34,6 @@ permissions:
 
 jobs:
   core-compat:
-    uses: lunaluna/l2d-wp-github-update-lib/.github/workflows/plugin-core-compat.yml@1.4.1
+    uses: lunaluna/l2d-wp-github-update-lib/.github/workflows/plugin-core-compat.yml@1.4.2
     with:
       wp_version: ${{ inputs.wp_version }}
