@@ -9,6 +9,7 @@
 .DS_Store
 .wp-env.json
 .wp-env.override.json
+.core-compat.json
 bin
 tests
 vendor
