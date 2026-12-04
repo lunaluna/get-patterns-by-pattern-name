@@ -1,0 +1,33 @@
+name: Core compat
+
+# 新しい WordPress コア(beta・RC・正式版・trunk)で、このプラグインの互換性をテストする.
+# 中身は l2d-wp-github-update-lib の reusable workflow(plugin-core-compat.yml)が行う.
+#   integration  : 指定版のコアで既存の PHPUnit(tests/test-*.php)を実行する.
+#   smoke        : 管理者でログインして .core-compat.json の smoke_urls を巡回し、
+#                  HTTP エラー・本文の致命的エラー・debug.log の PHP エラーを検知する.
+#   plugin-check : Plugin Check を指定版で実行する.
+#
+# 起動は手動だけ(新しい版が出たら Actions の画面か gh workflow run で起動する).
+#   gh workflow run core-compat.yml -f wp_version=7.2-RC2
+#
+# 設定は .core-compat.json(スキーマは lib の docs/core-compat.md).
+# 参照タグ(@X.Y.Z)は release.yml の plugin-release.yml と同じく v 接頭辞なし.
+# ライブラリを上げるときは、release.yml の参照とあわせて更新する.
+
+on:
+  workflow_dispatch:
+    inputs:
+      wp_version:
+        description: 'テストする WordPress のバージョン(例 7.2-RC2 / 7.1.5 / trunk / latest).'
+        required: true
+        type: string
+
+# 呼び出し先はコードを読むだけなので、読み取り権限だけを渡す.
+permissions:
+  contents: read
+
+jobs:
+  core-compat:
+    uses: lunaluna/l2d-wp-github-update-lib/.github/workflows/plugin-core-compat.yml@1.4.0
+    with:
+      wp_version: ${{ inputs.wp_version }}

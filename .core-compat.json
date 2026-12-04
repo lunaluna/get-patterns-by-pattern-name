@@ -1,0 +1,12 @@
+{
+	"slug": "get-patterns-by-pattern-name",
+	"integration": {
+		"phpunit_config": "phpunit.xml.dist"
+	},
+	"smoke_urls": [
+		"/",
+		"/wp-admin/",
+		"/wp-admin/plugins.php",
+		"/wp-admin/edit.php?post_type=wp_block"
+	]
+}
