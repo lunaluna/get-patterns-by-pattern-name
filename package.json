@@ -3,7 +3,8 @@
 	"private": true,
 	"scripts": {
 		"wp-env": "wp-env",
-		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/get-patterns-by-pattern-name -- vendor/bin/phpunit -c phpunit.xml.dist"
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/get-patterns-by-pattern-name -- vendor/bin/phpunit -c phpunit.xml.dist",
+		"core-compat": "npx -y -p github:lunaluna/l2d-wp-github-update-lib#$(grep -oE 'plugin-core-compat.yml@[0-9.]+' .github/workflows/core-compat.yml | cut -d@ -f2) core-compat"
 	},
 	"devDependencies": {
 		"@wordpress/env": "^10.0.0"
